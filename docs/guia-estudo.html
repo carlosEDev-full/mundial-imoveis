@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundial Imóveis — Guia de Estudo Completo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    line-height: 1.7;
+  }
+
+  /* ── CAPA ── */
+  .cover {
+    background: linear-gradient(135deg, #0d2240, #1E3A5F 50%, #F97316);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    page-break-after: always;
+  }
+  
+  .cover .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .cover h1 { font-size: 48px; font-weight: 800; margin-bottom: 12px; }
+  .cover h2 { font-size: 20px; font-weight: 300; opacity: 0.85; margin-bottom: 48px; }
+  
+  .cover .toc {
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px 40px;
+    text-align: left;
+    max-width: 500px;
+    width: 100%;
+  }
+  
+  .cover .toc h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; opacity: 0.7; margin-bottom: 16px; }
+  
+  .cover .toc ol { padding-left: 20px; }
+  .cover .toc li { font-size: 15px; padding: 6px 0; opacity: 0.9; }
+
+  /* ── LAYOUT GERAL ── */
+  .content { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+
+  /* ── CAPÍTULO ── */
+  .chapter {
+    padding: 60px 0;
+    page-break-inside: avoid;
+  }
+  
+  .chapter-header {
+    display: flex; align-items: center; gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #F97316;
+  }
+  
+  .chapter-num {
+    min-width: 56px; height: 56px;
+    background: linear-gradient(135deg, #1E3A5F, #0d2240);
+    color: white;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+  }
+  
+  .chapter-title h2 { font-size: 28px; font-weight: 800; color: #1E3A5F; }
+  .chapter-title p { color: #888; font-size: 14px; }
+
+  /* ── TECH BLOCKS ── */
+  .tech-block {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  
+  .tech-header {
+    background: linear-gradient(135deg, #1E3A5F, #163156);
+    color: white;
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  
+  .tech-header .emoji { font-size: 32px; }
+  
+  .tech-header h3 { font-size: 20px; font-weight: 700; }
+  .tech-header .version { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 999px; font-size: 12px; margin-left: auto; }
+  
+  .tech-body { padding: 28px; }
+  
+  .info-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px; margin-bottom: 24px;
+  }
+  
+  .info-card {
+    background: #f8f9ff;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  
+  .info-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #888; margin-bottom: 6px; }
+  .info-card .value { font-size: 14px; font-weight: 600; color: #1E3A5F; }
+  
+  .explanation { 
+    color: #444; font-size: 15px; margin-bottom: 20px; 
+    padding: 16px 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #F97316;
+  }
+  
+  .explanation strong { color: #1E3A5F; }
+
+  /* ── CÓDIGO ── */
+  .code-block {
+    background: #0d1117;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 16px 0;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  
+  .code-block .comment { color: #8b949e; }
+  .code-block .keyword { color: #ff7b72; }
+  .code-block .string { color: #a5d6ff; }
+  .code-block .func { color: #d2a8ff; }
+  .code-block .var { color: #ffa657; }
+  .code-block .tag { color: #7ee787; }
+  .code-block .attr { color: #79c0ff; }
+  .code-block .plain { color: #e6edf3; }
+
+  /* ── LISTA DE RECURSOS ── */
+  .resource-list { list-style: none; }
+  .resource-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  
+  .resource-item:last-child { border-bottom: none; }
+  .resource-item .dot { 
+    min-width: 8px; height: 8px;
+    background: #F97316;
+    border-radius: 50%;
+    margin-top: 8px;
+  }
+  
+  .resource-item p { font-size: 14px; color: #555; }
+  .resource-item p strong { color: #1E3A5F; }
+
+  /* ── SEGURANÇA ── */
+  .security-block {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  
+  .security-header {
+    padding: 18px 24px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 2px solid #f0f0f0;
+  }
+  
+  .security-header.green { background: #f0fdf4; border-left: 5px solid #22c55e; }
+  .security-header.blue  { background: #eff6ff; border-left: 5px solid #3b82f6; }
+  .security-header.orange{ background: #fff7ed; border-left: 5px solid #f97316; }
+  .security-header.red   { background: #fef2f2; border-left: 5px solid #ef4444; }
+  .security-header.purple{ background: #faf5ff; border-left: 5px solid #a855f7; }
+  
+  .security-header .icon { font-size: 24px; }
+  .security-header h3 { font-size: 17px; font-weight: 700; color: #1E3A5F; }
+  .security-header .tag-why { 
+    margin-left: auto; background: #1E3A5F; color: white;
+    padding: 3px 10px; border-radius: 999px; font-size: 11px;
+  }
+  
+  .security-body { padding: 24px; }
+  
+  .why-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #78350f;
+  }
+  
+  .why-box strong { color: #92400e; }
+  
+  .how-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #0c4a6e;
+  }
+
+  /* ── PADRÕES DE DESIGN ── */
+  .pattern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+  
+  .pattern-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  }
+  
+  .pattern-card .p-icon { font-size: 28px; margin-bottom: 10px; }
+  .pattern-card h4 { font-size: 16px; font-weight: 700; color: #1E3A5F; margin-bottom: 8px; }
+  .pattern-card p { font-size: 13px; color: #666; }
+
+  /* ── SEPARADOR ── */
+  .divider { 
+    height: 2px; 
+    background: linear-gradient(to right, transparent, #1E3A5F 20%, #F97316 80%, transparent);
+    margin: 20px 0;
+    border-radius: 2px;
+  }
+
+  /* ── NOTAS ── */
+  .note {
+    background: #eff6ff;
+    border-left: 4px solid #3b82f6;
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #1e40af;
+    margin: 16px 0;
+  }
+  
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; }
+    .cover { page-break-after: always; min-height: auto; }
+    .chapter { page-break-before: auto; }
+    .tech-block, .security-block { page-break-inside: avoid; }
+  }
+  
+  @page { margin: 15mm; size: A4; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="badge">📚 Guia de Estudo — Nível: Iniciante ao Intermediário</div>
+  <h1>Mundial Imóveis</h1>
+  <h2>Guia Completo: Tecnologias, Padrões e Segurança</h2>
+  
+  <div class="toc">
+    <h3>Conteúdo</h3>
+    <ol>
+      <li>Visão geral da arquitetura</li>
+      <li>React 18 — O coração do projeto</li>
+      <li>Vite — Build ultrarrápido</li>
+      <li>Tailwind CSS — Estilização utilitária</li>
+      <li>shadcn/ui — Componentes acessíveis</li>
+      <li>Framer Motion — Animações profissionais</li>
+      <li>React Router — Navegação SPA</li>
+      <li>TanStack Query — Gerenciamento de estado</li>
+      <li>Leaflet — Mapas interativos</li>
+      <li>Supabase — Backend seguro para produção</li>
+      <li>Padrões de design utilizados</li>
+      <li>Segurança: cada medida explicada</li>
+    </ol>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════════════════
+     CAP 1 — ARQUITETURA
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">01</div>
+    <div class="chapter-title">
+      <h2>Visão Geral da Arquitetura</h2>
+      <p>O "mapa" do projeto — como tudo se encaixa</p>
+    </div>
+  </div>
+  
+  <div class="explanation">
+    O <strong>Mundial Imóveis</strong> é uma <strong>SPA (Single Page Application)</strong> — ou seja, o navegador carrega o HTML uma única vez e o React controla toda a navegação e atualização de tela sem recarregar a página. Isso cria uma experiência rápida e fluida, como um app nativo.
+  </div>
+  
+  <div class="tech-body">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="label">Tipo</div>
+        <div class="value">SPA (Single Page App)</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Renderização</div>
+        <div class="value">Client-Side (CSR)</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Backend</div>
+        <div class="value">Supabase (PostgreSQL)</div>
+      </div>
+    </div>
+    
+    <div class="code-block">
+<span class="comment">// Fluxo de dados do projeto:</span>
+
+<span class="plain">Usuário acessa URL</span>
+    <span class="plain">↓</span>
+<span class="plain">Vite serve index.html (único arquivo HTML)</span>
+    <span class="plain">↓</span>
+<span class="plain">React carrega e React Router detecta a rota</span>
+    <span class="plain">↓</span>
+<span class="plain">Componente da página é renderizado</span>
+    <span class="plain">↓</span>
+<span class="plain">TanStack Query faz fetch dos dados (Supabase ou localStorage)</span>
+    <span class="plain">↓</span>
+<span class="plain">UI atualiza com os dados (re-render reativo)</span>
+    </div>
+    
+    <div class="note">
+      💡 Em desenvolvimento, os dados vêm do <strong>localStorage</strong> (mockData.js). Em produção, substituímos por chamadas ao <strong>Supabase</strong> (banco PostgreSQL real na nuvem).
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 2 — REACT
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">02</div>
+    <div class="chapter-title">
+      <h2>React 18</h2>
+      <p>O framework que constrói a interface</p>
+    </div>
+  </div>
+  
+  <div class="tech-block">
+    <div class="tech-header">
+      <span class="emoji">⚛️</span>
+      <h3>React</h3>
+      <span class="version">v18.3</span>
+    </div>
+    <div class="tech-body">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Criado por</div>
+          <div class="value">Meta (Facebook)</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Paradigma</div>
+          <div class="value">Declarativo / Componentes</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Por que usar</div>
+          <div class="value">Padrão da indústria</div>
+        </div>
+      </div>
+      
+      <div class="explanation">
+        <strong>O que é:</strong> React é uma biblioteca JavaScript para construir interfaces de usuário. Em vez de manipular o HTML diretamente (como no jQuery), você descreve <em>como a UI deve parecer</em> e o React cuida de atualizar o DOM automaticamente.
+        <br><br>
+        <strong>Por que foi escolhido:</strong> React é o framework mais usado no mundo para SPAs, tem um ecossistema gigante (shadcn/ui, Framer Motion, etc.), excelente performance com o Virtual DOM, e é o que o mercado demanda.
+      </div>
+      
+      <div class="code-block">
+<span class="comment">// Exemplo real do projeto: PropertyCard.jsx</span>
+<span class="comment">// Um "componente" é uma função que retorna HTML (JSX)</span>
+
+<span class="keyword">export default function</span> <span class="func">PropertyCard</span>({ property }) {
+  <span class="comment">// useState: armazena estado local (favorito sim/não)</span>
+  <span class="keyword">const</span> [isFavorite, setIsFavorite] = <span class="func">useState</span>(<span class="keyword">false</span>);
+  
+  <span class="comment">// useEffect: executa quando o componente monta</span>
+  <span class="func">useEffect</span>(() => {
+    <span class="keyword">const</span> favs = <span class="func">favoriteService</span>.getAll();
+    <span class="func">setIsFavorite</span>(favs.<span class="func">includes</span>(property.id));
+  }, [property.id]);
+  
+  <span class="comment">// JSX: sintaxe que parece HTML mas é JavaScript</span>
+  <span class="keyword">return</span> (
+    <span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="string">"card"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;h2&gt;</span>{property.title}<span class="tag">&lt;/h2&gt;</span>
+      <span class="tag">&lt;p&gt;</span>R$ {property.price.toLocaleString(<span class="string">'pt-BR'</span>)}<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;button</span> <span class="attr">onClick</span>={() => <span class="func">toggleFavorite</span>()}<span class="tag">&gt;</span>
+        {isFavorite ? <span class="string">'❤️ Favoritado'</span> : <span class="string">'🤍 Favoritar'</span>}
+      <span class="tag">&lt;/button&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+  );
+}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 3 — VITE
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">03</div>
+    <div class="chapter-title">
+      <h2>Vite 5</h2>
+      <p>O motor que transforma código em site</p>
+    </div>
+  </div>
+  
+  <div class="tech-block">
+    <div class="tech-header">
+      <span class="emoji">⚡</span>
+      <h3>Vite</h3>
+      <span class="version">v5.4</span>
+    </div>
+    <div class="tech-body">
+      <div class="explanation">
+        <strong>O que é:</strong> Vite é uma ferramenta de build moderna. Ele pega seus arquivos JSX/CSS e os transforma em HTML+JS+CSS otimizados que o navegador entende. No modo desenvolvimento, ele é <em>extremamente rápido</em> porque usa ESModules nativos do navegador (sem bundle).
+        <br><br>
+        <strong>Por que foi escolhido:</strong> É 10-100x mais rápido que o antigo Create React App (Webpack). O <code>npm run dev</code> inicia em menos de 1 segundo. O <code>npm run build</code> gera os arquivos otimizados para deploy.
+      </div>
+      
+      <div class="code-block">
+<span class="comment">// vite.config.js — configuração do projeto</span>
+<span class="keyword">import</span> { defineConfig } <span class="keyword">from</span> <span class="string">'vite'</span>
+<span class="keyword">import</span> react <span class="keyword">from</span> <span class="string">'@vitejs/plugin-react'</span>
+<span class="keyword">import</span> path <span class="keyword">from</span> <span class="string">'path'</span>
+
+<span class="keyword">export default</span> <span class="func">defineConfig</span>({
+  plugins: [<span class="func">react</span>()],
+  resolve: {
+    alias: { <span class="string">'@'</span>: path.<span class="func">resolve</span>(__dirname, <span class="string">'./src'</span>) }
+    <span class="comment">// '@/components/ui/button' → 'src/components/ui/button'</span>
+  },
+  build: {
+    sourcemap: <span class="keyword">false</span>,  <span class="comment">// Sem sourcemaps em produção (segurança)</span>
+    minify: <span class="string">'terser'</span>,   <span class="comment">// Minifica e ofusca o código</span>
+  }
+})
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 4 — TAILWIND CSS
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">04</div>
+    <div class="chapter-title">
+      <h2>Tailwind CSS</h2>
+      <p>Estilização rápida sem sair do JSX</p>
+    </div>
+  </div>
+  
+  <div class="tech-block">
+    <div class="tech-header">
+      <span class="emoji">🎨</span>
+      <h3>Tailwind CSS</h3>
+      <span class="version">v3.4</span>
+    </div>
+    <div class="tech-body">
+      <div class="explanation">
+        <strong>O que é:</strong> Um framework CSS "utility-first". Em vez de criar classes CSS separadas, você usa classes prontas diretamente no HTML/JSX. <code>text-blue-500</code> coloca a cor azul. <code>mt-4</code> coloca margin-top. <code>flex items-center</code> cria um flexbox centralizado.
+        <br><br>
+        <strong>Por que foi escolhido:</strong> Elimina a necessidade de criar e manter arquivos CSS. O build final inclui APENAS as classes usadas (tree-shaking), então o CSS final é pequeno. Responsividade é trivial: <code>md:grid-cols-3</code> cria 3 colunas apenas em telas médias.
+      </div>
+      
+      <div class="code-block">
+<span class="comment">// Tailwind: classes utilitárias no JSX</span>
+<span class="tag">&lt;div</span> <span class="attr">className</span>=<span class="string">"
+  grid grid-cols-1 md:grid-cols-3 gap-6   /* responsivo */
+  bg-white rounded-2xl shadow-lg          /* visual */
+  p-6 hover:shadow-xl                     /* espaçamento + hover */
+  transition-shadow duration-300          /* animação suave */
+"</span><span class="tag">&gt;</span>
+
+<span class="comment">// Cores customizadas no tailwind.config.js</span>
+<span class="plain">theme: {
+  extend: {
+    colors: {
+      primary: '#1E3A5F',   // azul escuro da marca
+      accent:  '#F97316',   // laranja dos destaques
+    }
+  }
+}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 5 — FRAMER MOTION
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">05</div>
+    <div class="chapter-title">
+      <h2>Framer Motion</h2>
+      <p>Animações que encantam o usuário</p>
+    </div>
+  </div>
+  
+  <div class="tech-block">
+    <div class="tech-header">
+      <span class="emoji">✨</span>
+      <h3>Framer Motion</h3>
+      <span class="version">v11</span>
+    </div>
+    <div class="tech-body">
+      <div class="explanation">
+        <strong>O que é:</strong> A biblioteca de animação mais popular para React. Adiciona animações declarativas — você descreve o estado inicial e final, e ela interpola suavemente.
+        <br><br>
+        <strong>Onde foi usado:</strong> Entrada dos cards de imóveis (fade + slide up), hero da home, animações de scroll (whileInView), transições de página, e o menu mobile.
+      </div>
+      
+      <div class="code-block">
+<span class="comment">// Exemplo: card que aparece ao rolar a página</span>
+<span class="tag">&lt;motion.div</span>
+  <span class="attr">initial</span>={{ opacity: 0, y: 20 }}  <span class="comment">// estado inicial (invisível, deslocado)</span>
+  <span class="attr">whileInView</span>={{ opacity: 1, y: 0 }}  <span class="comment">// estado ao entrar na tela</span>
+  <span class="attr">viewport</span>={{ once: true }}          <span class="comment">// anima só uma vez</span>
+  <span class="attr">transition</span>={{ delay: 0.1 }}        <span class="comment">// atraso para efeito cascata</span>
+<span class="tag">&gt;</span>
+  <span class="plain">...conteúdo do card...</span>
+<span class="tag">&lt;/motion.div&gt;</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 6 — REACT ROUTER
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">06</div>
+    <div class="chapter-title">
+      <h2>React Router v6</h2>
+      <p>Navegação entre páginas sem recarregar</p>
+    </div>
+  </div>
+  
+  <div class="tech-block">
+    <div class="tech-header">
+      <span class="emoji">🔗</span>
+      <h3>React Router DOM</h3>
+      <span class="version">v6.26</span>
+    </div>
+    <div class="tech-body">
+      <div class="explanation">
+        <strong>O que é:</strong> Gerencia a navegação numa SPA. Quando o usuário clica em um link, o React Router troca o componente renderizado sem recarregar a página. A URL muda, o botão Voltar funciona, mas não há request HTTP nova.
+        <br><br>
+        <strong>Funcionalidade-chave no projeto:</strong> Rota dinâmica <code>/imoveis/:id</code> captura o ID do imóvel da URL e usa para buscar os detalhes.
+      </div>
+      
+      <div class="code-block">
+<span class="comment">// App.jsx — definição das rotas</span>
+<span class="tag">&lt;Routes&gt;</span>
+  <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="string">"/"</span>              <span class="attr">element</span>={<span class="tag">&lt;Home /&gt;</span>} <span class="tag">/&gt;</span>
+  <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="string">"/imoveis"</span>       <span class="attr">element</span>={<span class="tag">&lt;Properties /&gt;</span>} <span class="tag">/&gt;</span>
+  <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="string">"/imoveis/:id"</span>   <span class="attr">element</span>={<span class="tag">&lt;PropertyDetails /&gt;</span>} <span class="tag">/&gt;</span>
+  <span class="tag">&lt;Route</span> <span class="attr">path</span>=<span class="string">"*"</span>              <span class="attr">element</span>={<span class="tag">&lt;PageNotFound /&gt;</span>} <span class="tag">/&gt;</span>
+<span class="tag">&lt;/Routes&gt;</span>
+
+<span class="comment">// PropertyDetails.jsx — captura o ID da URL</span>
+<span class="keyword">const</span> { id } = <span class="func">useParams</span>(); <span class="comment">// { id: "abc-123" }</span>
+<span class="keyword">const</span> property = <span class="func">propertyService</span>.<span class="func">getById</span>(id);
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 7 — LEAFLET
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">07</div>
+    <div class="chapter-title">
+      <h2>Leaflet + react-leaflet</h2>
+      <p>Mapas interativos gratuitos</p>
+    </div>
+  </div>
+  
+  <div class="tech-block">
+    <div class="tech-header">
+      <span class="emoji">🗺️</span>
+      <h3>Leaflet / OpenStreetMap</h3>
+      <span class="version">v1.9</span>
+    </div>
+    <div class="tech-body">
+      <div class="explanation">
+        <strong>O que é:</strong> Leaflet é a biblioteca de mapas open-source mais popular. Usamos com tiles do OpenStreetMap — um mapa colaborativo gratuito (como um "Wikipedia dos mapas"). Assim, não precisamos pagar pelo Google Maps.
+        <br><br>
+        <strong>Funcionalidade no projeto:</strong> Página de Mapa mostra todos os imóveis como marcadores. Ao clicar num marcador, abre um popup com título, preço e link para o detalhe do imóvel.
+      </div>
+      
+      <div class="code-block">
+<span class="comment">// MapView.jsx — mapa com marcadores de imóveis</span>
+<span class="tag">&lt;MapContainer</span> <span class="attr">center</span>={[-23.5505, -46.6333]} <span class="attr">zoom</span>={11}<span class="tag">&gt;</span>
+  <span class="tag">&lt;TileLayer</span>
+    <span class="attr">url</span>=<span class="string">"https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"</span>
+    <span class="attr">attribution</span>=<span class="string">"© OpenStreetMap"</span>
+  <span class="tag">/&gt;</span>
+  
+  {properties.<span class="func">map</span>(p => (
+    <span class="tag">&lt;Marker</span> <span class="attr">key</span>={p.id} <span class="attr">position</span>={[p.lat, p.lng]}<span class="tag">&gt;</span>
+      <span class="tag">&lt;Popup&gt;</span>
+        <span class="tag">&lt;h3&gt;</span>{p.title}<span class="tag">&lt;/h3&gt;</span>
+        <span class="tag">&lt;p&gt;</span>R$ {p.price.toLocaleString(<span class="string">'pt-BR'</span>)}<span class="tag">&lt;/p&gt;</span>
+      <span class="tag">&lt;/Popup&gt;</span>
+    <span class="tag">&lt;/Marker&gt;</span>
+  ))}
+<span class="tag">&lt;/MapContainer&gt;</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 8 — SUPABASE
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">08</div>
+    <div class="chapter-title">
+      <h2>Supabase</h2>
+      <p>O backend seguro para produção</p>
+    </div>
+  </div>
+  
+  <div class="tech-block">
+    <div class="tech-header">
+      <span class="emoji">🌐</span>
+      <h3>Supabase</h3>
+      <span class="version">BaaS / PostgreSQL</span>
+    </div>
+    <div class="tech-body">
+      <div class="explanation">
+        <strong>O que é:</strong> Supabase é um "Backend as a Service" open-source baseado em PostgreSQL. Ele fornece banco de dados, autenticação, storage de arquivos e APIs REST/realtime — tudo gerenciado, sem precisar criar um servidor.
+        <br><br>
+        <strong>Por que foi escolhido:</strong> Gratuito para começar, tem Row Level Security nativo (a medida de segurança mais importante), autenticação server-side com JWT, HTTPS forçado, e cliente JavaScript oficial que usa queries parametrizadas (prevenindo SQL Injection automaticamente).
+      </div>
+      
+      <div class="code-block">
+<span class="comment">// src/lib/supabase.js — conexão com o banco</span>
+<span class="keyword">import</span> { createClient } <span class="keyword">from</span> <span class="string">'@supabase/supabase-js'</span>
+
+<span class="keyword">const</span> <span class="var">supabase</span> = <span class="func">createClient</span>(
+  import.meta.env.VITE_SUPABASE_URL,      <span class="comment">// do .env.local</span>
+  import.meta.env.VITE_SUPABASE_ANON_KEY  <span class="comment">// chave pública (seguro expor)</span>
+)
+
+<span class="comment">// Buscar imóveis — query parametrizada automática</span>
+<span class="keyword">const</span> { data } = <span class="keyword">await</span> supabase
+  .<span class="func">from</span>(<span class="string">'properties'</span>)
+  .<span class="func">select</span>(<span class="string">'id, title, price, city'</span>) <span class="comment">// só campos necessários</span>
+  .<span class="func">eq</span>(<span class="string">'status'</span>, <span class="string">'ativo'</span>)
+  .<span class="func">order</span>(<span class="string">'created_at'</span>, { ascending: <span class="keyword">false</span> })
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 9 — PADRÕES DE DESIGN
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">09</div>
+    <div class="chapter-title">
+      <h2>Padrões de Design</h2>
+      <p>Como o código é organizado profissionalmente</p>
+    </div>
+  </div>
+  
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="p-icon">🧩</div>
+      <h4>Componentes Reutilizáveis</h4>
+      <p>Cada elemento de UI (Button, Card, Input) é um componente que pode ser usado em qualquer página sem duplicar código. Localizado em <code>src/components/ui/</code>.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="p-icon">🗄️</div>
+      <h4>Camada de Serviços</h4>
+      <p>Todo acesso a dados passa por um "service" (<code>propertyService.js</code>, <code>leadService.js</code>). A UI nunca acessa o banco diretamente — isso facilita trocar localStorage por Supabase.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="p-icon">🔄</div>
+      <h4>Context API (Auth)</h4>
+      <p>O estado do usuário logado é compartilhado globalmente via <code>AuthContext.jsx</code> sem precisar passar props por todos os componentes (evita "prop drilling").</p>
+    </div>
+    <div class="pattern-card">
+      <div class="p-icon">🎣</div>
+      <h4>Custom Hooks</h4>
+      <p>Lógica reutilizável extraída em hooks (<code>use-mobile.js</code>). Hooks começam sempre com "use" e permitem compartilhar lógica entre componentes.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="p-icon">🛡️</div>
+      <h4>Separação de Responsabilidades</h4>
+      <p>Segurança em <code>lib/security.js</code>, UI em <code>components/</code>, lógica de negócio em <code>services/</code>, configuração em <code>lib/</code>. Cada arquivo faz uma coisa só.</p>
+    </div>
+    <div class="pattern-card">
+      <div class="p-icon">📱</div>
+      <h4>Mobile-First</h4>
+      <p>Tailwind usa o paradigma mobile-first: estilos base são para mobile, e prefixos como <code>md:</code> e <code>lg:</code> adicionam estilos para telas maiores.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════
+     CAP 10 — SEGURANÇA DETALHADA
+════════════════════════════════════════════ -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">10</div>
+    <div class="chapter-title">
+      <h2>Segurança — Cada Medida Explicada</h2>
+      <p>O que, por que e como cada proteção funciona</p>
+    </div>
+  </div>
+
+  <!-- VARIÁVEIS DE AMBIENTE -->
+  <div class="security-block">
+    <div class="security-header blue">
+      <span class="icon">🔑</span>
+      <h3>1. API Keys em Variáveis de Ambiente (.env)</h3>
+      <span class="tag-why">CRÍTICO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Se você colocar a chave da API no código e commitar no GitHub, qualquer pessoa pode copiar sua chave, usar seu banco de dados, gastar seus créditos ou deletar seus dados. Isso acontece com frequência e é um dos erros mais comuns de segurança.</div>
+      <div class="how-box"><strong>Como foi feito:</strong> Criamos <code>.env.example</code> com um template e <code>.gitignore</code> inclui <code>.env.local</code>. No código, acessamos com <code>import.meta.env.VITE_SUPABASE_URL</code>. No deploy (Vercel/Netlify), configuramos as variáveis no painel — nunca no código.</div>
+    </div>
+  </div>
+
+  <!-- RLS -->
+  <div class="security-block">
+    <div class="security-header green">
+      <span class="icon">🗄️</span>
+      <h3>2. Row Level Security (RLS) — Supabase</h3>
+      <span class="tag-why">CRÍTICO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Sem RLS, qualquer usuário poderia fazer uma query SQL e ver TODOS os dados de TODOS os outros usuários. Um atacante poderia listar todos os leads (com nome e telefone dos clientes) com uma única query.</div>
+      <div class="how-box"><strong>Como funciona:</strong> RLS é um sistema de regras no PostgreSQL que filtra automaticamente os resultados. Mesmo que o frontend faça uma query errada, o banco retorna apenas o que a política permite. É como um segurança que revisa cada pedido de dados antes de entregar.</div>
+      <div class="code-block">
+<span class="comment">-- Exemplo de política RLS: usuário vê só seus favoritos</span>
+<span class="keyword">CREATE POLICY</span> <span class="string">"favorites_own"</span> <span class="keyword">ON</span> favorites
+  <span class="keyword">FOR SELECT USING</span> (auth.<span class="func">uid</span>() = user_id);
+<span class="comment">-- auth.uid() é o ID do usuário logado — injetado automaticamente pelo Supabase</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALIDAÇÃO E SANITIZAÇÃO -->
+  <div class="security-block">
+    <div class="security-header orange">
+      <span class="icon">✅</span>
+      <h3>3. Validação de Inputs + Sanitização (Anti-XSS)</h3>
+      <span class="tag-why">ALTO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que (XSS):</strong> Um atacante poderia digitar no formulário de contato: <code>&lt;script&gt;alert('hackeado')&lt;/script&gt;</code>. Se o site exibir esse texto sem sanitização, o script executa — podendo roubar cookies e sessões de outros usuários.</div>
+      <div class="how-box"><strong>Como foi feito:</strong> <code>src/lib/security.js</code> contém <code>sanitizeString()</code> que converte caracteres perigosos (<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>) em entidades HTML antes de salvar. <code>validators</code> verifica formato, tamanho mínimo e máximo de cada campo.</div>
+    </div>
+  </div>
+
+  <!-- SECURITY HEADERS -->
+  <div class="security-block">
+    <div class="security-header blue">
+      <span class="icon">📋</span>
+      <h3>4. Security Headers HTTP</h3>
+      <span class="tag-why">ALTO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Headers HTTP são instruções do servidor para o navegador sobre como se comportar. Sem eles, o site é vulnerável a clickjacking (site dentro de iframe), MIME sniffing e outras técnicas de ataque.</div>
+      <div class="how-box">
+        <strong>Headers configurados no <code>vercel.json</code>:</strong><br>
+        • <code>Strict-Transport-Security</code>: Força HTTPS por 2 anos<br>
+        • <code>X-Frame-Options: DENY</code>: Impede o site de ser exibido num iframe (anti-clickjacking)<br>
+        • <code>Content-Security-Policy</code>: Define de onde scripts/estilos podem ser carregados<br>
+        • <code>X-Content-Type-Options</code>: Impede o navegador de "adivinhar" tipos de arquivo<br>
+        • <code>Referrer-Policy</code>: Controla quais dados são enviados ao navegar para outros sites<br>
+        • <code>Permissions-Policy</code>: Desativa câmera e microfone — recursos que o site não usa
+      </div>
+    </div>
+  </div>
+
+  <!-- HONEYPOT + RATE LIMIT -->
+  <div class="security-block">
+    <div class="security-header purple">
+      <span class="icon">🤖</span>
+      <h3>5. Honeypot + Rate Limiting (Anti-Bot)</h3>
+      <span class="tag-why">MÉDIO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Bots de spam enviam centenas de formulários por minuto. Isso polui seu banco de leads e pode sobrecarregar o sistema.</div>
+      <div class="how-box">
+        <strong>Honeypot:</strong> Adicionamos um campo oculto (<code>display: none</code>) no formulário. Humanos não veem e não preenchem. Bots preenchem tudo — então se chegar preenchido, descartamos silenciosamente.
+        <br><br>
+        <strong>Rate Limit:</strong> Cada formulário tem um timer que bloqueia envios em menos de 10 segundos. Implementado em <code>checkRateLimit()</code> na <code>security.js</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- HASH DE SENHAS -->
+  <div class="security-block">
+    <div class="security-header red">
+      <span class="icon">🔐</span>
+      <h3>6. Hash de Senhas (bcrypt)</h3>
+      <span class="tag-why">CRÍTICO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Se você salvar senhas como texto puro ("minha_senha") e o banco for hackeado, o atacante tem a senha de todos. Com hash bcrypt, o banco contém apenas "$2a$10$..." — um hash irreversível. Mesmo que o banco vaze, as senhas estão protegidas.</div>
+      <div class="how-box"><strong>Como foi feito:</strong> O Supabase Auth aplica bcrypt automaticamente em toda senha. Você NUNCA toca na senha em texto — apenas passa para <code>supabase.auth.signUp({ email, password })</code>. O Supabase faz o hash, salva, e compara automaticamente no login.</div>
+    </div>
+  </div>
+
+  <!-- QUERIES PARAMETRIZADAS -->
+  <div class="security-block">
+    <div class="security-header green">
+      <span class="icon">🗃️</span>
+      <h3>7. Queries Parametrizadas (Anti-SQL Injection)</h3>
+      <span class="tag-why">CRÍTICO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> SQL Injection é o ataque mais comum em sites. Se o código concatenar entrada do usuário em SQL, um atacante digita <code>' OR '1'='1</code> e pode acessar todos os dados — ou <code>'; DROP TABLE users; --</code> e deletar tudo.</div>
+      <div class="how-box"><strong>Como foi feito:</strong> O cliente JavaScript do Supabase usa automaticamente queries preparadas (parametrizadas) internamente. Os valores passados pelo usuário NUNCA são inseridos diretamente no SQL — são tratados como dados, não como código.</div>
+    </div>
+  </div>
+
+  <!-- UPLOAD -->
+  <div class="security-block">
+    <div class="security-header orange">
+      <span class="icon">📁</span>
+      <h3>8. Restrição de Uploads</h3>
+      <span class="tag-why">ALTO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Sem restrição, um atacante pode fazer upload de um arquivo <code>.php</code> ou <code>.exe</code> e executar código malicioso no servidor.</div>
+      <div class="how-box">
+        <strong>Frontend:</strong> <code>validateFileUpload()</code> em <code>security.js</code> valida tipo MIME (apenas JPEG, PNG, WebP, GIF) e tamanho máximo (5MB) antes de enviar.<br>
+        <strong>Backend (Supabase):</strong> Política de Storage bloqueia qualquer extensão que não seja imagem. Mesmo que o frontend seja bypassado, o Supabase rejeita o arquivo.
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIES -->
+  <div class="security-block">
+    <div class="security-header blue">
+      <span class="icon">🍪</span>
+      <h3>9. Proteção de Cookies</h3>
+      <span class="tag-why">MÉDIO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Cookies de sessão sem proteção podem ser roubados por JavaScript malicioso (XSS) ou usados em ataques CSRF (onde outro site faz requisições em seu nome).</div>
+      <div class="how-box">
+        • <code>Secure</code>: Cookie só trafega em HTTPS — nunca em HTTP<br>
+        • <code>SameSite=Strict</code>: Cookie só é enviado para o próprio site — bloqueia CSRF<br>
+        • <code>HttpOnly</code> (via Supabase): Token de sessão inacessível ao JavaScript — protege contra XSS<br>
+        Implementado em <code>setSecureCookie()</code> na <code>security.js</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- SCAN DE DEPENDÊNCIAS -->
+  <div class="security-block">
+    <div class="security-header green">
+      <span class="icon">🔍</span>
+      <h3>10. Scan de Dependências (npm audit)</h3>
+      <span class="tag-why">MÉDIO</span>
+    </div>
+    <div class="security-body">
+      <div class="why-box"><strong>Por que:</strong> Projetos Node.js usam centenas de pacotes de terceiros. Se um desses pacotes tiver uma vulnerabilidade conhecida, seu site está em risco mesmo sem você ter feito nada errado. Aconteceu com log4j (Java) e event-stream (npm) — vulnerabilidades que afetaram milhões de apps.</div>
+      <div class="how-box">
+        <strong>Como usar:</strong><br>
+        <code>npm audit</code> — lista vulnerabilidades conhecidas<br>
+        <code>npm audit fix</code> — corrige automaticamente as que têm patch<br>
+        <code>npm audit --audit-level=moderate</code> — falha o build se houver vulnerabilidade moderada ou maior
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /content -->
+
+<div style="text-align:center; padding: 48px 40px; background: #1E3A5F; color: white; margin-top: 60px;">
+  <p style="font-size:18px; font-weight:700; margin-bottom:8px;">🎓 Você chegou ao fim do Guia de Estudo!</p>
+  <p style="opacity:0.7; font-size:14px;">Mundial Imóveis © 2026 &nbsp;•&nbsp; Documento educacional gerado automaticamente</p>
+</div>
+
+</body>
+</html>
